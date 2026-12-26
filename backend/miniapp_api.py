@@ -92,7 +92,7 @@ async def create_invoice(req):
   if not item:return err("Товар не найден",404)
   payload=f"shop:{item_id}";title=f"WixAssist — {item['title']}";desc=f"Цифровой товар WixAssist: {item['title']}."
  else:return err("Неизвестный тип покупки")
- invoice={"title":title[:32],"description":desc[:255],"payload":payload,"provider_token":"","currency":"XTR","prices":[{"label":item["title"][:32],"amount":int(item["price"])}],"start_parameter":"wixassist"}
+ invoice={"title":title[:32],"description":desc[:255],"payload":payload,"provider_token":"","currency":"XTR","prices":[{"label":item["title"][:32],"amount":int(item["price"])}]}
  try:
   timeout=aiohttp.ClientTimeout(total=12)
   async with aiohttp.ClientSession(timeout=timeout) as session:
