@@ -81,6 +81,12 @@ async function setting(k,v){try{const r=await api("/api/settings","POST",{[k]:v}
 $("notifySwitch").onclick=()=>setting("notify",!appState?.settings?.notify);$("hapticSwitch").onclick=()=>setting("haptics",!appState?.settings?.haptics);
 function theme(dark){document.body.classList.toggle("light",!dark);$("darkSwitch").classList.toggle("on",dark);$("themeBtn").textContent=dark?"☼":"☾"}
 let dark=true;$("themeBtn").onclick=()=>{dark=!dark;theme(dark)};$("darkSwitch").onclick=()=>{dark=!dark;theme(dark)};
-if(tg?.initDataUnsafe?.user?.first_name)$("hello").textContent="Привет, "+tg.initDataUnsafe.user.first_name;
+function setTimeGreeting(){
+ const hour=new Date().getHours();
+ const greeting=hour>=5&&hour<12?"Доброе утро":hour>=12&&hour<18?"Добрый день":hour>=18&&hour<23?"Добрый вечер":"Доброй ночи";
+ const firstName=tg?.initDataUnsafe?.user?.first_name;
+ $("hello").textContent=firstName?greeting+", "+firstName+"!":greeting+"!";
+}
+setTimeGreeting();
 refresh();
 </script></body></html>
