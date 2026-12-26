@@ -57,7 +57,7 @@ body{background:radial-gradient(ellipse at 8% -5%,#49358a66,transparent 38%),rad
 </main></div>
 <footer class="bottom"><nav class="nav"><button class="active" data-go="home"><span>⌂</span>Главная</button><button data-go="shop"><span>▦</span>Магазин</button><button data-go="premium"><span>✦</span>Premium</button><button data-go="profile"><span>◉</span>Профиль</button><button data-go="settings"><span>⚙</span>Ещё</button></nav></footer>
 <script>
-const API_BASE = ""; // Укажи HTTPS-адрес API после его запуска, например https://api.example.com
+const API_BASE = "https://wixassist.freesrv.com";
 const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();tg.setHeaderColor?.("#10131d");tg.setBackgroundColor?.("#0d1018")}
 const $=id=>document.getElementById(id);let appState=null,notes=[];
 function toast(s){let n=document.createElement("div");n.className="toast";n.textContent=s;document.body.append(n);setTimeout(()=>n.remove(),2600)}
