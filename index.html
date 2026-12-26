@@ -40,8 +40,25 @@ body{background:radial-gradient(ellipse at 8% -5%,#49358a66,transparent 38%),rad
 .light .quick button span{color:#46536c}.light .item-ico{background:#edf1ff}
 @media(max-width:370px){.app{padding-left:12px;padding-right:12px}.hero{padding:19px}.hero h1{font-size:25px}.quick{gap:7px}.quick button{padding:12px 8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head>
-<body><div class="app">
+</style>
+<style>
+#welcomeSplash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 50% 38%,#463681 0,#1b2850 36%,#090d18 78%);transition:opacity .7s ease,visibility .7s ease}
+#welcomeSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{text-align:center;max-width:340px;animation:welcomeIn .9s cubic-bezier(.2,.8,.2,1) both}
+.welcome-mark{width:86px;height:86px;margin:0 auto 25px;border-radius:29px;display:grid;place-items:center;font-size:39px;font-weight:900;background:linear-gradient(140deg,#b69aff,#648cff 58%,#39c9ef);box-shadow:0 0 0 10px #ffffff0a,0 18px 60px #806aff77;animation:markFloat 2.5s ease-in-out infinite}
+.welcome-kicker{font-size:10px;letter-spacing:3px;color:#c7baff;font-weight:800;text-transform:uppercase}
+.welcome-title{font-size:30px;line-height:1.15;letter-spacing:-1px;margin:12px 0 9px;color:#fff}
+.welcome-name{font-size:14px;color:#c4cce2}
+.welcome-line{height:3px;width:100px;border-radius:5px;background:#ffffff20;margin:27px auto 0;overflow:hidden}
+.welcome-line:after{content:"";display:block;width:45%;height:100%;border-radius:5px;background:linear-gradient(90deg,#a88aff,#4fc9f3);animation:welcomeLoad 1.8s ease-in-out infinite}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(22px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes markFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes welcomeLoad{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
+@media(prefers-reduced-motion:reduce){.welcome-inner,.welcome-mark,.welcome-line:after{animation:none!important}#welcomeSplash{transition:none}}
+</style>
+</head>
+<body><div id="welcomeSplash" aria-label="Приветствие WixAssist"><div class="welcome-inner"><div class="welcome-mark">W</div><div class="welcome-kicker">WIX ASSISTANT</div><h1 class="welcome-title" id="welcomeTitle">Добро пожаловать!</h1><div class="welcome-name" id="welcomeName">Твой центр управления</div><div class="welcome-line"></div></div></div>
+<div class="app">
 <header class="top"><div class="brand"><div class="logo">W</div><div>WixAssist<div class="hello" id="hello">Твой центр управления</div></div></div><div class="top-actions"><button class="iconbtn" id="themeBtn" aria-label="Тема">☼</button><button class="iconbtn" id="notifyBtn" aria-label="Уведомления">♧</button></div></header>
 <main>
 <section class="page active" id="home"><div class="hero"><div class="eyebrow">WIX ASSISTANT</div><h1>Всё нужное —<br>в одном месте.</h1><p>Управляй профилем, покупками и возможностями Wix Assistant.</p><div class="hero-actions"><button class="btn" data-go="shop">Открыть магазин</button><button class="btn secondary" data-go="premium">Premium ✦</button></div></div>
@@ -86,6 +103,11 @@ function setTimeGreeting(){
  const greeting=hour>=5&&hour<12?"Доброе утро":hour>=12&&hour<18?"Добрый день":hour>=18&&hour<23?"Добрый вечер":"Доброй ночи";
  const firstName=tg?.initDataUnsafe?.user?.first_name;
  $("hello").textContent=firstName?greeting+", "+firstName+"!":greeting+"!";
+ $("welcomeTitle").textContent=greeting+"!";
+ $("welcomeName").textContent=firstName?"Рады видеть, "+firstName:"Добро пожаловать в WixAssist";
+ const splash=$("welcomeSplash");
+ window.setTimeout(()=>splash?.classList.add("hide"),2600);
+ window.setTimeout(()=>splash?.remove(),3400);
 }
 setTimeGreeting();
 refresh();
